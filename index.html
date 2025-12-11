@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h2{
+            background-image:url(pexels-magda-ehlers-pexels-988526.jpg) ;
+            background-position: 100%;
+        }
+    </style>
+</head>
+<body>
+   <h2>Hotel Billing System</h2> 
+   <label>Room Type:
+    <select name="" id="roomType">
+    <option value="single">Single(rs.1000/night)</option>
+    <option value="double">Double(rs.2500/night)</option>
+    <option value="suite">Suite(rs.4000/night)</option>
+    </select>
+ </label>
+ <br><br>
+ <label for="">Number of nights:
+    <input id="nights" type="number" value="1" min="1">
+    </label>
+    <br><br>
+    <label for=""><input type="checkbox" id="breakfast">Breakfast(rs.200/day)</label><br><br>
+    <label for=""><input type="checkbox" id="airport">Airport Pickup(one time rs.800)</label><br><br>
+    <label for=""><input type="checkbox" id="laundry">Laundry(rs150 per load)</label><br><br>
+   
+<button id="calculate">Calculate bill</button>
+<h3>Invoice</h3>
+<pre id="invoice"></pre>
+<script>
+const roomType=document.getElementById("roomType");
+const nights=document.getElementById("nights");
+const breakfast=document.getElementById("breakfast");
+const airport=document.getElementById("airport");
+const laundry=document.getElementById("laundry");
+const calculate=document.getElementById("calculate");
+const Invoice=document.getElementById("invoice");
+const roomPrices={
+    single:1000,
+    double:2500,
+    suite:4000
+};
+calculate.addEventListener('click',function(){
+    const n=Number(nights.value);
+    if(Number.isNaN(n) || n<1){
+        Invoice.textContent='enter valid number of nights(>=1)';
+        return;
+    }
+    const selectRoom=roomType.value;
+    const roomRate=roomPrices[selectRoom];
+    const roomCost=roomRate*n;
+    const breakfastCost=breakfast.checked?200*n:0;
+    const laundryCost=laundry.checked?150*n:0;
+    const airportCost=airport.checked?800*n:0;
+    const subtotal=roomCost + breakfastCost+airportCost+laundryCost;
+    const Tax = Math.round(subtotal*0.12);
+    const grandtotal = subtotal+Tax;
+    let txt='';
+    txt += `Room Type: ${selectRoom}@ ${roomRate}/night\n`;
+    txt += `Nights: ${n}\n`;
+    txt += `Room cost: ${roomCost}\n`;
+    txt += `Breakfast: ${breakfastCost}\n`;
+    txt += `Airport Pickup: ${airportCost}\n`;
+    txt += `Laundry: ${laundryCost}\n`;
+    txt += `Subtotal: ${subtotal}\n`;
+    txt += `Tax: ${Tax}\n`;
+    txt += `Grand Total: ${grandtotal}\n`;
+    Invoice.textContent=txt;
+});
+</script>
+</body>
+</html>
